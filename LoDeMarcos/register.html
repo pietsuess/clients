@@ -111,9 +111,9 @@
   .beat.low { align-content: end; }
   .beat .right { grid-column: 2; }
   .beat .wide { grid-column: 1 / -1; }
-  #included .beat { align-items: start; grid-template-columns: 2fr 1fr; }
-  #included .beat > .words:last-child .ticks { grid-template-columns: 1fr; }
-  #days, #leader, #days .beat, #leader .beat { align-content: start; }
+  #included .beat { align-items: start; grid-template-columns: 1fr 1fr; } /* What is included | What is not included, side by side */
+  #included .ticks { grid-template-columns: 1fr; }
+  #days, #days .beat { align-content: start; }
   #days, html.motion #days .beat { padding-top: var(--bar); } /* with motion on, the beat holds the screen's padding */
   .beat.high { align-content: start; }
 
@@ -411,7 +411,6 @@
     .quotes .track figure { width: 72vw; }
     .fly { grid-template-columns: 1fr; }
     #included .beat { grid-template-columns: 1fr; }
-    .team { grid-template-columns: 1fr; }
     .days { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 70vw; overflow-x: auto; }
     /* The days scroll sideways inside their column; the column itself never runs wider than the screen */
     .beat > .words { min-width: 0; }
@@ -435,7 +434,7 @@
     .beat h3 { font-size: 2.444em; }
     .beat h4 { font-size: 1em; }
     .beat .days ul { font-size: 1em; } /* schedule lines the size of the day names (18px) */
-    .beat .member { font-size: 1.111em; min-height: 8em; padding: 1.2em 1.3em; }
+    .beat .member { font-size: 1.111em; }
     .beat .btn { font-size: 1.111em; min-height: 2.8em; padding: 0 1.2em; }
     .beat .fly input { font-size: max(16px, 1.111em); min-height: 2.8em; padding: 0.6em 0.8em; }
     .hero .beat .place { font-size: 1.222em; }
@@ -482,8 +481,11 @@
   /* Photo pop-up: photos in the sideways strips open large over the page */
   .rooms .track img, .photo-strip img { cursor: zoom-in; }
   /* Who leads it: a box for each of the team; a box opens that person's bio */
-  .team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); max-width: 1100px; }
-  .member { --owed: var(--deep); display: flex; align-items: flex-end; min-height: clamp(160px, 18vw, 240px); padding: 24px 26px; border: 0; border-radius: 16px; background: var(--paper); color: var(--ink); font: 700 20px/1.3 "Averia Serif Libre", Arial, sans-serif; text-align: left; text-shadow: none; cursor: pointer; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
+  /* Facilitators: heading and two small photos centred on the screen, a name under each; a click opens that person's bio (#bio-pop) */
+  #leader .words { text-align: center; }
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: var(--gap) auto 0; max-width: 560px; }
+  .member { display: grid; gap: 12px; padding: 0; border: 0; background: none; color: inherit; font: 700 20px/1.3 "Averia Serif Libre", Arial, sans-serif; text-align: center; cursor: pointer; }
+  .member img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
   #bio-pop, #terms-pop { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 5vh 5vw; background: rgba(16, 18, 18, 0.92); }
   #bio-pop.open, #terms-pop.open { display: flex; }
   #bio-pop .panel, #terms-pop .panel { --owed: var(--deep); position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; padding: 40px 40px 36px; border-radius: 16px; background: var(--paper); color: var(--ink); }
@@ -528,7 +530,7 @@
         <svg class="brand" viewBox="285 258 520 466" role="img" aria-label="As You Are Retreats"><image href="images/AsYouAre_Logo2.svg" width="1071.21" height="1024"/></svg>
         <h1>Body language wellness retreat</h1>
         <p class="place date">February 24th-28th 2027</p>
-        <a class="btn" href="#register">Register now</a>
+        <a class="btn" href="https://travefy.com/f/6ws9rqea5vyqra2uwxzk5c9tyrg9wdy9lq" target="_blank" rel="noopener">Register now</a>
       </div>
     </div>
   </section>
@@ -617,6 +619,23 @@
       </div>
     </div>
   </section>
+
+  <!-- Facilitators screen: OFF in the pre-bios version. To bring it back, delete this line and the end mark line under its closing section tag.
+  <section class="scene type" id="leader">
+    <div class="bg"><img src="images/flickr-116291850.webp" alt=""></div>
+    <div class="shade"></div>
+    <div class="ghost">Facilitators</div>
+    <div class="beat">
+      <div class="words">
+        <h2>Facilitators</h2>
+        <div class="team">
+          <button type="button" class="member"><img src="images/20250917_133328.webp" alt="" loading="lazy" decoding="async"><span class="name">Piet Suess</span><span class="bio" hidden><span class="owed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span></span></button>
+          <button type="button" class="member"><img src="images/profile-image-adina.webp" alt="" loading="lazy" decoding="async"><span class="name">Adina Veselinovic</span><span class="bio" hidden><span class="owed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
 
   <div class="photo-strip" id="hotel-photos">
     <img src="images/maps-hotel-01.webp" width="1022" height="575" alt="" loading="lazy" decoding="async">
@@ -758,6 +777,44 @@
     </div>
   </section>
 
+  <section class="scene type" id="included">
+    <div class="bg"><img src="images/home.webp" alt=""></div>
+    <div class="shade"></div>
+    <div class="beat">
+      <div class="words">
+        <h2>What is included</h2>
+        <p>The retreat price includes:</p>
+        <ul class="ticks">
+          <li>4 nights of accommodation at Wirikuta</li>
+          <li>Breakfast, Optional Boxed Lunch, Dinner</li>
+          <li>Scheduled yoga classes + workshops listed in the final itinerary</li>
+          <li>Optional group airport transportation between Puerto Vallarta International Airport and the retreat venue.</li>
+          <li>Applicable taxes and mandatory fees</li>
+        </ul>
+        <p>The final itinerary will be provided before departure. Scheduled activities, instructors, meal times and the order of programming may change where reasonably necessary.</p>
+      </div>
+      <div class="words">
+        <h2>What is not included</h2>
+        <p>The retreat price does not include:</p>
+        <ul class="ticks">
+          <li>Flights or other transportation to Mexico</li>
+          <li>Passport, visa or entry-document expenses</li>
+          <li>Travel medical insurance</li>
+          <li>Trip cancellation or interruption insurance</li>
+          <li>Alcohol</li>
+          <li>Optional activities, excursions or treatments</li>
+          <li>Meals, drinks or services not expressly listed as included</li>
+          <li>Personal purchases and expenses</li>
+          <li>Additional transportation outside the scheduled group transfers</li>
+          <li>Medical services, medication or emergency evacuation</li>
+          <li>Gratuities</li>
+          <li>Costs caused by delayed or cancelled flights, missed transfers, late arrival or early departure</li>
+          <li>Any other item not expressly listed as included</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="register" id="register">
     <div class="bg"><img src="images/unsplash-wNboBOSiuvA.webp" alt=""></div>
     <div class="shade"></div>
@@ -837,6 +894,14 @@
   <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   <img alt="">
 </div>
+<div id="bio-pop" role="dialog" aria-modal="true" aria-label="Bio">
+  <div class="panel" data-lenis-prevent>
+    <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+    <h4></h4>
+    <div class="bio"></div>
+  </div>
+</div>
+
 <div id="terms-pop" role="dialog" aria-modal="true" aria-labelledby="terms-title">
   <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   <div class="panel" data-lenis-prevent>
@@ -1458,6 +1523,26 @@
   })();
 </script>
 <script>
+  // Who leads it: a box opens that person's bio; x, a click outside or Esc closes it, and the page holds still meanwhile.
+  (function () {
+    const pop = document.getElementById("bio-pop");
+    const head = pop.querySelector("h4");
+    const body = pop.querySelector(".bio");
+    function open(member) {
+      head.replaceChildren(member.querySelector(".name").cloneNode(true));
+      body.replaceChildren(...member.querySelector(".bio").cloneNode(true).childNodes);
+      pop.classList.add("open");
+      if (window.wsLenis) window.wsLenis.stop();
+    }
+    function close() {
+      pop.classList.remove("open");
+      if (window.wsLenis) window.wsLenis.start();
+    }
+    document.querySelectorAll(".member").forEach((m) => m.addEventListener("click", () => open(m)));
+    pop.addEventListener("click", (e) => { if (!e.target.closest(".panel") || e.target.closest("button")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pop.classList.contains("open")) close(); });
+  })();
+
   // Terms pop-up: the Retreat Host's "Terms & Conditions" in the form opens the terms and the waiver; the page holds still until it closes.
   (function () {
     const pop = document.getElementById("terms-pop");
