@@ -38,6 +38,9 @@
   .heart { position: absolute; right: 6px; bottom: 6px; width: 34px; height: 34px; padding: 6px; border: 0; background: none; cursor: pointer; color: #fff; }
   .heart svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); transition: transform .15s; }
   .heart:hover svg { transform: scale(1.12); }
+  .cell .dl { position: absolute; right: 40px; bottom: 6px; width: 34px; height: 34px; padding: 6px; border: 0; background: none; cursor: pointer; color: #fff; } /* grid download arrow: full-res photos only, just left of the heart */
+  .cell .dl svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.8; filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); transition: transform .15s; }
+  .cell .dl:hover svg { transform: scale(1.12); }
   .heart.on { color: #E0245E; }
   .heart.on svg { fill: currentColor; }
   .heart.star { color: #F5B301; }
@@ -103,6 +106,7 @@ function build() { photos.forEach((name, n) => {
   cell.className = "cell";
   cell.dataset.file = name;
   cell.append(b, heartButton(name));
+  if (!locked(name)) cell.append(dlButton(name));
   grid.appendChild(cell);
 }); paintHearts(); }
 
@@ -123,6 +127,20 @@ function heartButton(name) {
   h.dataset.file = name;
   h.innerHTML = HEART_SVG;
   return h;
+}
+function dlButton(name) {
+  const d = document.createElement("button");
+  d.className = "dl";
+  d.setAttribute("aria-label", "Download");
+  d.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 3v13M6 10l6 6 6-6M4 21h16"/></svg>';
+  d.addEventListener("click", () => download(name));
+  return d;
+}
+function download(name) {
+  const a = document.createElement("a");
+  a.href = src(name);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
 }
 function paintHearts() {
   document.querySelectorAll(".heart").forEach(h => {
@@ -196,10 +214,7 @@ document.getElementById("next").addEventListener("click", e => { e.stopPropagati
 document.getElementById("close").addEventListener("click", close);
 document.getElementById("dl").addEventListener("click", e => {
   e.stopPropagation();
-  const a = document.createElement("a");
-  a.href = src(photos[i]);
-  a.download = photos[i];
-  document.body.appendChild(a); a.click(); a.remove();
+  download(photos[i]);
 });
 lb.addEventListener("click", e => { if (e.target === lb) close(); });
 document.addEventListener("keydown", e => {
