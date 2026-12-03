@@ -493,14 +493,11 @@
   #bio-pop.open, #terms-pop.open { display: flex; }
   #bio-pop .panel, #terms-pop .panel { --owed: var(--deep); position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; padding: 40px 40px 36px; border-radius: 16px; background: var(--paper); color: var(--ink); }
   #bio-pop h4, #terms-pop h4 { margin: 0 0 14px; }
-  #bio-pop button { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: rgba(60, 60, 59, 0.08); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  #bio-pop button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
-  #bio-pop .bio::before { content: ""; float: right; width: 26px; height: 18px; } /* no name heading: the first line stops short of the close x */
   #photo-pop { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 5vh 5vw; background: rgba(16, 18, 18, 0.92); cursor: zoom-out; }
   #photo-pop.open { display: flex; }
   #photo-pop img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); cursor: default; }
-  #photo-pop button, #terms-pop > button { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; border-radius: 24px; background: rgba(255, 255, 255, 0.12); color: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  #photo-pop button svg, #terms-pop > button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+  #photo-pop button, #terms-pop > button, #bio-pop > button { position: absolute; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; border-radius: 24px; background: rgba(255, 255, 255, 0.12); color: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  #photo-pop button svg, #terms-pop > button svg, #bio-pop > button svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
   /* Terms pop-up: the bio pop-up's panel with the photo pop-up's close button; the terms and the waiver scroll inside it */
   #terms-pop h2 { font-size: 30px; }
   #terms-pop h2.waiver { margin-top: 56px; }
@@ -897,8 +894,8 @@
   <img alt="">
 </div>
 <div id="bio-pop" role="dialog" aria-modal="true" aria-label="Bio">
+  <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
   <div class="panel" data-lenis-prevent>
-    <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
     <div class="bio"></div>
   </div>
 </div>
