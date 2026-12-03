@@ -113,8 +113,8 @@
   .beat .wide { grid-column: 1 / -1; }
   #included .beat { align-items: start; grid-template-columns: 1fr 1fr; } /* What is included | What is not included, side by side */
   #included .ticks { grid-template-columns: 1fr; }
-  #days, #days .beat { align-content: start; }
-  #days, html.motion #days .beat { padding-top: var(--bar); } /* with motion on, the beat holds the screen's padding */
+  #days, #leader, #days .beat, #leader .beat { align-content: start; }
+  #days, #leader, html.motion #days .beat, html.motion #leader .beat { padding-top: var(--bar); } /* with motion on, the beat holds the screen's padding */
   .beat.high { align-content: start; }
 
   /* Words sit straight on the photo; a soft dark halo behind them keeps them readable */
@@ -481,10 +481,13 @@
   /* Photo pop-up: photos in the sideways strips open large over the page */
   .rooms .track img, .photo-strip img { cursor: zoom-in; }
   /* Who leads it: a box for each of the team; a box opens that person's bio */
-  /* Facilitators: heading and two small photos centred on the screen, a name under each; a click opens that person's bio (#bio-pop) */
+  /* Facilitators: heading centred, at the top like The days; Adina left, Piet right, side by side at every width with a wide gap
+     (it narrows to one gap where the screen has no room for more); each first name sits just below its photo on the outer edge (Adina's left, Piet's right).
+     Photos keep their first size: half of min(560px, the screen's text width) less one gap. A click opens that person's bio (#bio-pop). */
   #leader .words { text-align: center; }
-  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin: var(--gap) auto 0; max-width: 560px; }
-  .member { display: grid; gap: 12px; padding: 0; border: 0; background: none; color: inherit; font: 700 20px/1.3 "Averia Serif Libre", Arial, sans-serif; text-align: center; cursor: pointer; }
+  .team { --photo: calc((min(560px, 100vw - 2 * var(--pad)) - var(--gap)) / 2); display: flex; justify-content: center; column-gap: min(var(--gap) * 3, 100vw - 2 * var(--pad) - 2 * var(--photo)); margin-top: var(--gap); }
+  .member { display: grid; gap: 12px; width: var(--photo); padding: 0; border: 0; background: none; color: inherit; font: 700 20px/1.3 "Averia Serif Libre", Arial, sans-serif; text-align: left; cursor: pointer; }
+  .member:last-child { text-align: right; }
   .member img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
   #bio-pop, #terms-pop { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 5vh 5vw; background: rgba(16, 18, 18, 0.92); }
   #bio-pop.open, #terms-pop.open { display: flex; }
@@ -492,6 +495,7 @@
   #bio-pop h4, #terms-pop h4 { margin: 0 0 14px; }
   #bio-pop button { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: rgba(60, 60, 59, 0.08); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   #bio-pop button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+  #bio-pop .bio::before { content: ""; float: right; width: 26px; height: 18px; } /* no name heading: the first line stops short of the close x */
   #photo-pop { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; padding: 5vh 5vw; background: rgba(16, 18, 18, 0.92); cursor: zoom-out; }
   #photo-pop.open { display: flex; }
   #photo-pop img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); cursor: default; }
@@ -620,7 +624,6 @@
     </div>
   </section>
 
-  <!-- Facilitators screen: OFF in the pre-bios version. To bring it back, delete this line and the end mark line under its closing section tag.
   <section class="scene type" id="leader">
     <div class="bg"><img src="images/flickr-116291850.webp" alt=""></div>
     <div class="shade"></div>
@@ -629,13 +632,12 @@
       <div class="words">
         <h2>Facilitators</h2>
         <div class="team">
-          <button type="button" class="member"><img src="images/20250917_133328.webp" alt="" loading="lazy" decoding="async"><span class="name">Piet Suess</span><span class="bio" hidden><span class="owed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span></span></button>
-          <button type="button" class="member"><img src="images/profile-image-adina.webp" alt="" loading="lazy" decoding="async"><span class="name">Adina Veselinovic</span><span class="bio" hidden><span class="owed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</span></span></button>
+          <button type="button" class="member"><img src="images/profile-image-adina.webp" alt="" loading="lazy" decoding="async"><span class="name">Adina</span><span class="bio" hidden><span>Adina has been teaching Vinyasa yoga since 2013 and is certified with Yoga alliance. The past eight years Adina has been hosting yoga and wellness retreats at Whispering Springs wilderness Retreat Centre in Ontario.<br><br>Her teaching is intuitive and intentional, with each class carefully tailored to the needs and experience levels of her students. Whether you're new to yoga or have an established practice, Adina offers a range of poses, variations, and opportunities to explore at your own pace.<br><br>Every class is unique, and at the heart of her teaching is an invitation to reconnect with your body through mindful movement, deep listening, and self-awareness. Adina encourages students to explore their own edges with curiosity and compassion, learning to recognize their limits while gently and consciously expanding them.<br><br>Adina's classes offer a welcoming space to rediscover your body's wisdom and capabilities, free from pressure, expectations, or comparison. It's not about pushing further or doing more, but about finding a deeper connection with yourself, one breath and one movement at a time.</span></span></button>
+          <button type="button" class="member"><img src="images/20250917_133328.webp" alt="" loading="lazy" decoding="async"><span class="name">Piet</span><span class="bio" hidden><span>Piet has been practicing yoga since his youth. From the age of two he began his association with Baba Hari Dass at the Salt Spring Centre of Yoga. Later in life he realized all the learnings he had gained without knowing it, and in his twenties started deepening into the teaching of Classical Ashtanga (8 Limbs) Yoga.<br><br>In 2015 he took his YTT at the Salt Spring Centre and then went on to be the manager there. He has found the practical ways to integrate yoga practices into his every day.<br><br>Piet enjoys helping people realize that it does not have to be a big lift to do yoga consistently, every day, it can be simplified. His classes aim to be an effective practice in the moment, and also for students to walk away empowered in the ease of integrating a daily practice.<br><br>His classes focus on what your body is asking for and what can be learned from it wherever you are at. He incorporates simple breathing practice, connected to movement, and how to find ease in the poses that will create longevity, strength and overall wellbeing.</span></span></button>
         </div>
       </div>
     </div>
   </section>
-  -->
 
   <div class="photo-strip" id="hotel-photos">
     <img src="images/maps-hotel-01.webp" width="1022" height="575" alt="" loading="lazy" decoding="async">
@@ -897,7 +899,6 @@
 <div id="bio-pop" role="dialog" aria-modal="true" aria-label="Bio">
   <div class="panel" data-lenis-prevent>
     <button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-    <h4></h4>
     <div class="bio"></div>
   </div>
 </div>
@@ -1526,10 +1527,8 @@
   // Who leads it: a box opens that person's bio; x, a click outside or Esc closes it, and the page holds still meanwhile.
   (function () {
     const pop = document.getElementById("bio-pop");
-    const head = pop.querySelector("h4");
     const body = pop.querySelector(".bio");
     function open(member) {
-      head.replaceChildren(member.querySelector(".name").cloneNode(true));
       body.replaceChildren(...member.querySelector(".bio").cloneNode(true).childNodes);
       pop.classList.add("open");
       if (window.wsLenis) window.wsLenis.stop();
