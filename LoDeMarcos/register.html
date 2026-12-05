@@ -101,6 +101,13 @@
   .insta .dot { fill: currentColor; stroke: none; }
   /* Logo mark top left the whole way down: Logo2's loop only (the viewBox leaves out the lettering), made white, with the Instagram icon's shadow */
   .mark { position: fixed; top: 16px; left: 16px; z-index: 50; height: 40px; aspect-ratio: 434 / 303; pointer-events: none; filter: brightness(0) invert(1) drop-shadow(0 1px 6px rgba(0, 0, 0, 0.7)); }
+  /* Menu: three lines just left of the Instagram logo, fixed on every screen; opens a list of the page's screens, a tap scrolls there */
+  .menu-btn { position: fixed; top: 8px; right: 56px; z-index: 100; width: 44px; height: 44px; padding: 8px; border: 0; background: none; color: var(--white); cursor: pointer; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.7)); }
+  .menu-btn svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  #menu { position: fixed; top: 60px; right: 8px; z-index: 100; display: none; flex-direction: column; min-width: 240px; max-height: calc(100vh - 76px); overflow-y: auto; padding: 10px 0; background: var(--paper); border-radius: 18px; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45); }
+  #menu.open { display: flex; }
+  #menu a { padding: 10px 24px; color: var(--deep); font: 700 20px/1.3 "Averia Serif Libre", Arial, sans-serif; text-decoration: none; }
+  #menu a:hover { background: var(--white); }
 
   /* Scenes: full-screen, pinned and scrubbed when motion is on */
   .scene { position: relative; overflow: hidden; min-height: 100vh; padding: calc(var(--bar) + var(--pad)) var(--pad) var(--pad); display: grid; gap: var(--gap); align-content: center; color: var(--white); --owed: #bfe3e6; }
@@ -181,10 +188,10 @@
   .days .t { font-weight: 700; white-space: nowrap; }
   .days li { text-align: left; } /* schedule lines run plain left, never stretched */
   /* Guest room prices (register page only): built like the days, three room boxes across on bigger screens (phones swipe them like the days), the payment schedule centred in one wide box below them with room after it, the headline close to the boxes; each price large in the headline face, amounts to the right */
-  /* Bigger screens: the three room boxes share five rows (name, price, deposit, second payment, Book now), so every row lines up across them */
+  /* Bigger screens: the three room boxes share six rows (name, room add-on, price, deposit, second payment, Book now), so every row lines up across them */
   @media (min-width: 901px) {
-    #prices .days { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(5, auto); row-gap: 0; }
-    #prices .days > div { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+    #prices .days { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(6, auto); row-gap: 0; }
+    #prices .days > div { display: grid; grid-row: span 6; grid-template-rows: subgrid; }
   }
   #prices .days { margin-top: 0; }
   #prices .sched { margin-bottom: 2em; }
@@ -198,6 +205,10 @@
   #prices .price small { display: block; margin-top: 0.3em; font-family: "Averia Serif Libre", Arial, sans-serif; font-size: clamp(15px, 1.1vw, 18px); opacity: 0.75; }
   #prices .amt { display: flex; justify-content: space-between; gap: 1em; margin: 0 0 0.5em; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.4; text-align: left; }
   #prices .btn { margin-top: 1em; }
+  /* The retreat's own price under the headline; each room box adds its room on top of it */
+  #prices .retreat { margin: 0 0 1em; text-align: left; }
+  #prices .retreat .t { font-weight: 700; white-space: nowrap; }
+  #prices .room-add { margin: 0 0 0.6em; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.4; font-weight: 700; text-align: left; }
   /* Days arrow: where the days swipe sideways, a small arrow on the row's right edge nudges right; it fades once Sunday is in view (script at the end), taps pass through it */
   .days-more { display: none; }
   @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
@@ -297,6 +308,11 @@
   html.motion .scene { height: 100vh; height: 100svh; min-height: 0; }
   html.motion .beat { position: absolute; inset: 0; padding: calc(var(--bar) + var(--pad)) var(--pad) var(--pad); }
   html.motion .scene.rooms { height: auto; min-height: 100vh; min-height: 100svh; }
+  /* What is included, on computers: as tall as its two lists, scrolled through at full size instead of holding still (the script skips its pin) */
+  @media (min-width: 701px) {
+    html.motion #included { height: auto; min-height: 100vh; min-height: 100svh; padding: 0; }
+    html.motion #included > .beat { position: relative; inset: auto; min-height: 100vh; min-height: 100svh; }
+  }
 
   /* Find flights heading: two of Piet's monstera leaves (AsYouAre_MonsterraLeaf.svg as he made it; each viewBox crops out one leaf) right after the words, about letter height */
   .leaves svg { display: inline-block; width: 0.8em; height: 0.8em; margin-left: 0.15em; }
@@ -453,12 +469,12 @@
     .photo-strip img { height: 51vw; }
     .hero .bg img { object-position: 65% 50%; } /* opening photo: the big pool (61% across the photo) sits mid-screen; the computer keeps it centred as before */
   }
-  /* Have Questions sits in the signup screen's bottom right corner, inside #register, so it comes and goes with that screen */
-  #chat-btn { position: absolute; right: 26px; bottom: 26px; z-index: 90; display: flex; align-items: center; gap: 10px; padding: 14px 24px; border: 0; border-radius: 28px; background: var(--paper); color: var(--deep); cursor: pointer; font: 700 15px/1 "Averia Serif Libre", Arial, sans-serif; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.4s; }
+  /* Have Questions sits in the bottom right corner of every screen (hidden on the opening photo till the first scroll) */
+  #chat-btn { position: fixed; right: 26px; bottom: 26px; z-index: 90; display: flex; align-items: center; gap: 10px; padding: 14px 24px; border: 0; border-radius: 28px; background: var(--paper); color: var(--deep); cursor: pointer; font: 700 15px/1 "Averia Serif Libre", Arial, sans-serif; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); opacity: 0; pointer-events: none; transition: opacity 0.4s; }
   html.scrolled #chat-btn { opacity: 1; pointer-events: auto; }
   #chat-btn:hover { background: var(--white); }
   #chat-btn svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
-  #chat-panel { position: absolute; right: 26px; bottom: 26px; z-index: 95; width: 390px; max-width: calc(100vw - 40px); height: 540px; max-height: calc(100vh - 60px); display: none; flex-direction: column; background: var(--paper); color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45); }
+  #chat-panel { position: fixed; right: 26px; bottom: 26px; z-index: 95; width: 390px; max-width: calc(100vw - 40px); height: 540px; max-height: calc(100vh - 60px); display: none; flex-direction: column; background: var(--paper); color: var(--ink); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45); }
   #chat-panel.open { display: flex; }
   .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--deep); color: var(--white); }
   .chat-head .t { font-family: "Yeseva One", serif; font-size: 21px; }
@@ -473,11 +489,11 @@
   .chat-opts button { display: flex; align-items: center; gap: 11px; padding: 11px 14px; border: 1px solid rgba(60, 60, 59, 0.2); border-radius: 12px; background: transparent; color: var(--ink); cursor: pointer; text-align: left; font: 13.5px/1.3 "Averia Serif Libre", Arial, sans-serif; transition: border-color 0.15s; }
   .chat-opts button:hover { border-color: var(--deep); }
   .chat-opts button svg { width: 17px; height: 17px; flex: none; color: var(--deep); stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  /* Have Questions on this page is a box to write a question to us; its Email field and arrow are the signup box's */
+  /* Have Questions: the help tree answers from this page; "Something else" opens a box to write a question to us (its Email field and arrow are the signup box's) */
   #ask { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 18px; }
   #ask textarea { flex: 1; resize: none; }
   #ask .field { position: relative; margin: 0; }
-  #chat-panel:not(.sent) #chat-log, #chat-panel.sent #ask { display: none; }
+  #chat-panel:not(.asking) #ask, #chat-panel.asking #chat-log { display: none; }
   /* Photo pop-up: photos in the sideways strips open large over the page */
   .rooms .track img, .photo-strip img { cursor: zoom-in; }
   /* Who leads it: a box for each of the team; a box opens that person's bio */
@@ -521,6 +537,16 @@
 <body>
 <svg class="mark" viewBox="369 260 434 303" aria-hidden="true"><image href="images/AsYouAre_Logo2.svg" width="1071.21" height="1024"/></svg>
 <a class="insta" href="https://www.instagram.com/as.you.are.retreats/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.5" cy="6.5" r="1"/></svg></a>
+<button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+<nav id="menu" aria-label="Menu">
+  <a href="#days">The days</a>
+  <a href="#leader">Facilitators</a>
+  <a href="#lo-de-marcos">Discover Lo De Marcos from</a>
+  <a href="#prices">Prices</a>
+  <a href="#included">What is included</a>
+  <a href="#register">Mexico retreat</a>
+  <a href="#flights">Find flights</a>
+</nav>
 
 <main>
 
@@ -533,7 +559,7 @@
         <svg class="brand" viewBox="285 258 520 466" role="img" aria-label="As You Are Retreats"><image href="images/AsYouAre_Logo2.svg" width="1071.21" height="1024"/></svg>
         <h1>Body language wellness retreat</h1>
         <p class="place date">February 24th-28th 2027</p>
-        <a class="btn" href="https://travefy.com/f/6ws9rqea5vyqra2uwxzk5c9tyrg9wdy9lq" target="_blank" rel="noopener">Register now</a>
+        <a class="btn" href="#register">Register now</a>
       </div>
     </div>
   </section>
@@ -743,16 +769,11 @@
     <div class="beat">
       <div class="words">
         <h2>Guest Room Prices</h2>
+        <p class="retreat">Retreat <span class="t">$2,119.85</span> per person</p>
         <div class="days">
           <div>
-            <div class="name"><h4>Private Single Room</h4></div>
-            <p class="price">$3,044.85<small>per person</small></p>
-            <p class="amt">Deposit Amount <span class="t">$1,522.43</span></p>
-            <p class="amt">Additional Payment Amount <span class="t">$1,522.42</span></p>
-            <a class="btn" href="#register" data-room="Private Single Room">Book now</a>
-          </div>
-          <div>
             <div class="name"><h4>Double Room</h4><small>(couple or friends in 1 bed)</small></div>
+            <p class="room-add">+$462.50 per person for 4 nights</p>
             <p class="price">$2,582.35<small>per person</small></p>
             <p class="amt">Deposit Amount <span class="t">$1,291.18</span></p>
             <p class="amt">Additional Payment Amount <span class="t">$1,291.17</span></p>
@@ -760,10 +781,19 @@
           </div>
           <div>
             <div class="name"><h4>Shared Room</h4><small>(2 beds)</small></div>
+            <p class="room-add">+$522.50 per person for 4 nights</p>
             <p class="price">$2,642.35<small>per person</small></p>
             <p class="amt">Deposit Amount <span class="t">$1,321.18</span></p>
             <p class="amt">Additional Payment Amount <span class="t">$1,321.17</span></p>
             <a class="btn" href="#register" data-room="Shared Room (2 beds)">Book now</a>
+          </div>
+          <div>
+            <div class="name"><h4>Private Single Room</h4></div>
+            <p class="room-add">+$925 for 4 nights</p>
+            <p class="price">$3,044.85<small>per person</small></p>
+            <p class="amt">Deposit Amount <span class="t">$1,522.43</span></p>
+            <p class="amt">Additional Payment Amount <span class="t">$1,522.42</span></p>
+            <a class="btn" href="#register" data-room="Private Single Room">Book now</a>
           </div>
         </div>
         <div class="sched">
@@ -821,25 +851,9 @@
     <div class="shade"></div>
     <h2>Mexico retreat</h2>
     <div class="col">
+      <p class="note">Clicking here will take you to a separate registration page.</p>
       <a class="btn" href="https://travefy.com/f/6ws9rqea5vyqra2uwxzk5c9tyrg9wdy9lq" target="_blank" rel="noopener">Register now</a>
       <p class="note">Please review your Retreat Host's <button type="button" class="terms-open">Terms &amp; Conditions</button></p>
-    </div>
-    <button id="chat-btn" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      Have Questions?
-    </button>
-    <div id="chat-panel" role="dialog" aria-label="Have Questions?">
-      <div class="chat-head">
-        <span class="t">Have Questions?</span>
-        <div>
-          <button id="chat-close" type="button">Close</button>
-        </div>
-      </div>
-      <form id="ask">
-        <textarea id="q-text" name="question" aria-label="Have Questions?" required></textarea>
-        <div class="field"><input id="q-email" name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required><button class="go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button></div>
-      </form>
-      <div id="chat-log"></div>
     </div>
   </section>
 
@@ -862,6 +876,25 @@
   </section>
 
 </main>
+
+<button id="chat-btn" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  Have Questions?
+</button>
+<div id="chat-panel" role="dialog" aria-label="Have Questions?">
+  <div class="chat-head">
+    <span class="t">Have Questions?</span>
+    <div>
+      <button id="chat-restart" type="button">Restart</button>
+      <button id="chat-close" type="button">Close</button>
+    </div>
+  </div>
+  <form id="ask">
+    <textarea id="q-text" name="question" aria-label="Have Questions?" required></textarea>
+    <div class="field"><input id="q-email" name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required><button class="go" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></button></div>
+  </form>
+  <div id="chat-log"></div>
+</div>
 
 <footer class="foot">
   <p class="agent">LM Movement Travel Ltd is affiliated with Nexion Travel Group-Canada, 380 Wellington St., Tower B, 6th Floor, London, ON, N6A 5B5, Phone (519) 660-6966, TICO #1549342.</p>
@@ -1076,13 +1109,100 @@
   const SAVE = "https://asyouareretreats.com/api/";
   const send = (what, data) => fetch(SAVE + what, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).then((r) => r.ok, () => false);
 
-  // Have Questions: the corner button opens a box to write a question to us, the sent question shows in the box.
-  // Questions are saved (asyouareretreats.com, D1); they go on to Hello@AsYouAreRetreats.com once its inbox is set.
+  // Menu: the three lines open the list of screens; a tap on a screen, anywhere else or Escape closes it
+  const menuBtn = document.querySelector(".menu-btn");
+  const menu = document.getElementById("menu");
+  const menuSet = (on) => { menu.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on); };
+  menuBtn.onclick = (e) => { e.stopPropagation(); menuSet(!menu.classList.contains("open")); };
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) menuSet(false); });
+  document.addEventListener("click", (e) => { if (!menu.contains(e.target)) menuSet(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") menuSet(false); });
+
+  // Have Questions: the help tree (same engine as the old page); every answer comes from this page.
+  // "Something else" opens the box to write a question to us; questions are saved (asyouareretreats.com, D1).
+  const ICONS = {
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    check: '<polyline points="20 6 9 17 4 12"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+    plane: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    dots: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  };
+  const icon = (k) => (ICONS[k] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[k] + "</svg>" : "");
+  const MORE = [["That answers it", "solved"], ["Another question", "start"]];
+  const TREE = {
+    start: {
+      text: "Hello. What can we answer before you register?",
+      opts: [
+        ["When is it?", "when", "calendar"],
+        ["Where is it?", "where", "pin"],
+        ["How much is it?", "price", "tag"],
+        ["What's included?", "included", "check"],
+        ["Do I need experience?", "levels", "heart"],
+        ["What does each day look like?", "days", "sun"],
+        ["How do I get there?", "flights", "plane"],
+        ["How do I register?", "register", "pen"],
+        ["Something else", "other", "dots"],
+      ],
+    },
+    when: { text: "February 24th-28th 2027.", opts: MORE },
+    where: { text: 'Wirikuta Hotel, Lo De Marcos. The <a href="#area-map">map</a> shows where it is.', opts: MORE },
+    price: { text: 'Retreat $2,119.85 per person, plus your room:<br>Double Room +$462.50 per person for 4 nights<br>Shared Room +$522.50 per person for 4 nights<br>Private Single Room +$925 for 4 nights<br>All prices are per person in CAD. See <a href="#prices">Prices</a>.', opts: MORE },
+    included: { text: 'The retreat price includes:<br>4 nights of accommodation at Wirikuta<br>Breakfast, Optional Boxed Lunch, Dinner<br>Scheduled yoga classes + workshops listed in the final itinerary<br>Optional group airport transportation between Puerto Vallarta International Airport and the retreat venue.<br>Applicable taxes and mandatory fees<br>See <a href="#included">What is included</a>.', opts: MORE },
+    levels: { text: "All levels welcome. Come as you are.", opts: MORE },
+    days: { text: 'The <a href="#days">days</a> show each day, from arrival on Wednesday, February 24 to departure on Sunday, February 28.', opts: MORE },
+    flights: { text: 'Fly into Puerto Vallarta (PVR). The Google Flights button in <a href="#flights">Find flights</a> searches flights from your city for February 24 to 28, 2027.', opts: MORE },
+    register: { text: 'Press Register now in <a href="#register">Mexico retreat</a>. Clicking it will take you to a separate registration page.', opts: MORE },
+    solved: { text: "Good.", opts: [["Back to the start", "start"]] },
+  };
   const chatBtn = document.getElementById("chat-btn");
   const chatPanel = document.getElementById("chat-panel");
+  const chatLog = document.getElementById("chat-log");
   const ask = document.getElementById("ask");
-  chatBtn.onclick = () => { chatPanel.classList.add("open"); chatBtn.style.display = "none"; if (!chatPanel.classList.contains("sent")) ask.querySelector("#q-text").focus(); };
+  function bot(html) {
+    const d = document.createElement("div");
+    d.className = "msg-bot";
+    d.innerHTML = html;
+    chatLog.appendChild(d);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  function user(text) {
+    const d = document.createElement("div");
+    d.className = "msg-user";
+    d.textContent = text;
+    chatLog.appendChild(d);
+  }
+  function go(key) {
+    if (key === "other") { chatPanel.classList.add("asking"); ask.querySelector("#q-text").focus(); return; }
+    const node = TREE[key];
+    bot(node.text);
+    const wrap = document.createElement("div");
+    wrap.className = "chat-opts";
+    node.opts.forEach(([label, next, ic]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = icon(ic) + "<span></span>";
+      b.querySelector("span").textContent = label;
+      b.onclick = () => { wrap.remove(); user(label); go(next); };
+      wrap.appendChild(b);
+    });
+    chatLog.appendChild(wrap);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  chatBtn.onclick = () => { chatPanel.classList.add("open"); chatBtn.style.display = "none"; if (!chatLog.children.length) go("start"); };
   document.getElementById("chat-close").onclick = () => { chatPanel.classList.remove("open"); chatBtn.style.display = "flex"; };
+  document.getElementById("chat-restart").onclick = () => { chatPanel.classList.remove("asking"); chatLog.innerHTML = ""; go("start"); };
+  // Links to parts of this page glide there, like the page's own links.
+  chatLog.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    const target = a && document.querySelector(a.getAttribute("href"));
+    if (!target || !window.wsScrollTo) return;
+    e.preventDefault();
+    window.wsScrollTo(target);
+  });
   let asking = false;
   ask.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1092,14 +1212,19 @@
     const saved = await send("question", { email: ask.querySelector("#q-email").value, question: text });
     asking = false;
     if (!saved) return;
-    const d = document.createElement("div");
-    d.className = "msg-user";
-    d.textContent = text;
-    const reply = document.createElement("div");
-    reply.className = "msg-bot";
-    reply.textContent = "Thanks, we'll be in touch";
-    document.getElementById("chat-log").append(d, reply);
-    chatPanel.classList.add("sent");
+    ask.reset();
+    chatPanel.classList.remove("asking");
+    user(text);
+    bot("Thanks, we'll be in touch");
+    const wrap = document.createElement("div");
+    wrap.className = "chat-opts";
+    const back = document.createElement("button");
+    back.type = "button";
+    back.innerHTML = "<span>Back to the start</span>";
+    back.onclick = () => { wrap.remove(); go("start"); };
+    wrap.appendChild(back);
+    chatLog.appendChild(wrap);
+    chatLog.scrollTop = chatLog.scrollHeight;
   });
 
   // Strips: each scrolls sideways on its own; the buttons move it most of a screen and grey out at the ends.
@@ -1469,6 +1594,8 @@
       document.querySelectorAll(".scene, .register").forEach((scene) => {
         // Registration page: the form is taller than a screen, so its screen scrolls on without holding.
         if (scene.classList.contains("register")) return;
+        // What is included, on computers: taller than a screen, so it scrolls on without holding (phones still hold and fit it).
+        if (scene.id === "included" && matchMedia("(min-width: 701px)").matches) return;
         if (scene.classList.contains("rooms")) buildRooms(scene);
         else if (scene.classList.contains("map")) { if (areaMap) buildMap(scene); }
         else buildScene(scene);
