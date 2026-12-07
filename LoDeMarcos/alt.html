@@ -238,6 +238,7 @@
   .there h2 { font-size: clamp(48px, 7.4vw, 150px); color: var(--deep); white-space: nowrap; }
   .there p { margin-top: 0.5em; font-size: clamp(18px, 1.5vw, 26px); text-align: left; color: var(--ink); }
   #fly { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: calc(var(--dock) + 22px); display: grid; grid-template-columns: auto 2fr 1fr 1fr auto; gap: 14px; align-items: end; padding: 16px 20px; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+  #fly .shuttle { grid-column: 1 / -1; margin: 0; font-size: clamp(16px, 1.2vw, 20px); text-align: left; }
   #fly h3 { align-self: center; font-size: clamp(24px, 2vw, 36px); color: var(--deep); white-space: nowrap; }
   label { display: block; margin: 0 0 4px; font-size: 14px; font-weight: 700; }
   input, textarea { width: 100%; min-height: 48px; padding: 8px 12px; border: 2px solid var(--deep); border-radius: 8px; background: var(--white); color: var(--ink); font: 400 17px/1.4 var(--serif); }
@@ -565,6 +566,7 @@
       <h2>Getting there</h2>
     </div>
     <form id="fly" action="https://www.google.com/travel/flights" method="get" target="_blank" rel="noopener">
+      <p class="shuttle">We will be providing a limited number of shuttles from the airport, please send us your flight details and if you prefer the shuttle to bus or taxi.</p>
       <h3>Find flights</h3>
       <div class="field"><label for="fly-from">From</label><input id="fly-from" type="text" autocomplete="address-level2"></div>
       <div class="field"><label for="fly-out">Depart</label><input id="fly-out" type="date" value="2027-02-24"></div>
