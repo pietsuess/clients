@@ -69,7 +69,7 @@
   p { margin: 0 0 1em; text-align: justify; text-align-last: left; text-wrap: pretty; }
   p:last-child { margin-bottom: 0; }
   h1, h2, h3 { margin: 0; font-family: var(--show); font-weight: 400; line-height: 1; text-wrap: balance; }
-  h2 { font-size: clamp(56px, 10.5vw, 210px); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(56px, min(10.5vw, 18vh), 210px); letter-spacing: -0.01em; }
   h3 { font-size: clamp(26px, 2.4vw, 44px); line-height: 1.1; }
   ul { margin: 0; padding: 0; list-style: none; }
   :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
@@ -97,7 +97,8 @@
   html.scrolled .topnav { opacity: 1; pointer-events: auto; }
   .topnav a { text-decoration: none; white-space: nowrap; transition: color 0.2s; }
   .topnav a:hover, .topnav a.on { color: var(--sand); }
-  @media (min-width: 901px) { .menu-btn { display: none; } }
+  /* No top bar, no names row: the three lines open the menu at every size. */
+  .topnav { display: none; }
 
   /* 1. Opening: the three hotel videos side by side fill the screen; title and dates only */
   #top { height: 100vh; height: 100svh; }
@@ -174,7 +175,8 @@
   .member img { transition: transform 0.8s ease; }
   .member:hover img { transform: scale(1.04); }
   .member .who { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(var(--dock) + 3vh); display: grid; gap: 10px; }
-  .member .name { font: 400 clamp(72px, 11vw, 230px)/0.9 var(--hand); }
+  @media (min-width: 901px) { .member:last-child .who { justify-items: end; text-align: right; } .member:last-child .more { justify-self: end; } }
+  .member .name { font: 400 clamp(56px, 7.5vw, 160px)/0.9 var(--hand); }
   .member .pull { font-size: clamp(18px, 1.5vw, 26px); line-height: 1.35; text-wrap: balance; }
   .member .more { justify-self: start; margin-top: 6px; padding-bottom: 2px; border-bottom: 2px solid currentColor; font-weight: 700; font-size: clamp(16px, 1.2vw, 20px); }
 
@@ -188,7 +190,7 @@
   /* 7. Rooms and prices: three tall cards and the included list, four across */
   #prices, #questions { padding: calc(var(--bar) + 2vh) var(--pad) calc(var(--dock) + var(--pad)); }
   #prices > *:not(.fill):not(.veil), #questions > *:not(.fill):not(.veil) { position: relative; }
-  #prices h2, #questions h2 { margin-bottom: 0.25em; font-size: clamp(52px, 8.6vw, 170px); white-space: nowrap; }
+  #prices h2, #questions h2 { margin-bottom: 0.5em; font-size: clamp(52px, min(8.6vw, 15vh), 170px); white-space: nowrap; }
   .rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); align-items: stretch; }
   .room { display: grid; grid-template-rows: auto 1fr; background: var(--paper); color: var(--ink); border-radius: 6px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
   .room > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
@@ -202,6 +204,7 @@
   .room .per { margin: 0; opacity: 0.75; text-align: left; }
   .room .btn { margin-top: auto; }
   .inc summary, .notinc summary { margin-bottom: 0.6em; font: 400 clamp(36px, 3.4vw, 66px)/1 var(--hand); color: var(--sand); }
+  .inc .inc-h { margin-bottom: 0.6em; font: 400 clamp(36px, 3.4vw, 66px)/1 var(--hand); color: var(--sand); }
   .inc, .notinc { font-size: clamp(16px, 1.2vw, 20px); line-height: 1.4; }
   .inc p, .notinc p { text-align: left; }
   .ticks { display: grid; gap: 0.5em; margin: 0.6em 0 1em; }
@@ -215,29 +218,35 @@
   .sched b { display: block; font: 400 clamp(20px, 1.6vw, 30px)/1.15 var(--show); }
 
   /* 8. Good to know: three columns of answers (each folds to its question) and what is not included */
-  .know { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--gap); align-items: start; }
-  .qa { grid-column: span 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 var(--gap); align-items: start; }
-  #questions { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; }
-  .qa details { padding-bottom: 18px; }
+  /* Good to know: two columns of slim half-width lines, each answer opens under its own line. */
+  .qa { width: 50%; }
+  #questions { min-height: 100vh; min-height: 100svh; display: grid; align-content: start; padding-top: calc(var(--bar) + 2vh); }
+  #questions h2 { margin-bottom: 0.35em; }
+  .qa details { padding: 8px 0 9px; }
+  .qa details:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.55); }
+  .qa .qcol:first-child details:last-child { border-bottom: 0; }
+  .qa details.on summary::after { content: "–"; }
+  .qa summary { cursor: pointer; }
   .qa summary, .inc summary, .notinc summary, .fold summary { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6em; }
   .qa summary::after, .inc summary::after, .notinc summary::after, .fold summary::after { content: "+"; flex: none; }
-  .qa details[open] summary::after, .inc details[open] summary::after, .notinc details[open] summary::after, details.fold[open] summary::after { content: "–"; }
+  .inc details[open] summary::after, .notinc details[open] summary::after, details.fold[open] summary::after { content: "–"; }
   summary { list-style: none; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
-  .qa summary { font: 400 clamp(20px, 1.7vw, 30px)/1.15 var(--show); }
-  .qa p { margin: 0.6em 0 0; font-size: clamp(15px, 1.15vw, 19px); line-height: 1.5; }
+  .qa summary { font: 400 clamp(19px, 1.45vw, 26px)/1.2 var(--show); }
+  .qa p { margin: 0.5em 0 0.3em; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.5; }
+  .qa .ticks { grid-template-columns: repeat(2, 1fr); gap: 0.5em var(--gap); margin: 0.6em 0 0.4em; font-size: clamp(15px, 1.1vw, 19px); line-height: 1.4; }
 
-  /* 9. Getting there: the map fills the screen, the flight finder rides along its foot */
-  #area-map { height: 100vh; height: 100svh; background: var(--sand); color: var(--head); }
+  /* 9. The map: alone on its screen, nothing on it. Then Getting there, its own screen. */
+  #area-map { position: relative; height: 100vh; height: 100svh; background: var(--sand); color: var(--head); }
   .map-box { position: absolute; inset: 0; }
   .pin { display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
   .pin .label { padding: 7px 12px 5px; border-radius: 999px; background: var(--paper); color: var(--head); font: 700 13px/1 var(--serif); letter-spacing: 0.04em; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); }
   .pin .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--deep); border: 3px solid var(--white); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
   .map-box .maplibregl-ctrl-attrib { font-size: 10px; background: rgba(242, 241, 236, 0.8); }
-  .there { position: absolute; z-index: 2; left: var(--pad); top: calc(var(--bar) + 1vh); width: min(60vw, 1000px); pointer-events: none; }
-  .there h2 { font-size: clamp(48px, 7.4vw, 150px); color: var(--deep); white-space: nowrap; }
-  .there p { margin-top: 0.5em; font-size: clamp(18px, 1.5vw, 26px); text-align: left; color: var(--ink); }
-  #fly { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: calc(var(--dock) + 22px); display: grid; grid-template-columns: auto 2fr 1fr 1fr auto; gap: 14px; align-items: end; padding: 16px 20px; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+  #getting-there { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: 5vh; padding: calc(var(--bar) + 2vh) var(--pad) calc(var(--dock) + 4vh); }
+  #getting-there > *:not(.fill):not(.veil) { position: relative; }
+  #getting-there h2 { font-size: clamp(48px, min(7.4vw, 13vh), 150px); white-space: nowrap; }
+  #fly { display: grid; grid-template-columns: auto 2fr 1fr 1fr auto; gap: 14px; align-items: end; padding: 16px 20px; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
   #fly .shuttle { grid-column: 1 / -1; margin: 0; font-size: clamp(16px, 1.2vw, 20px); text-align: left; }
   #fly h3 { align-self: center; font-size: clamp(24px, 2vw, 36px); color: var(--deep); white-space: nowrap; }
   label { display: block; margin: 0 0 4px; font-size: 14px; font-weight: 700; }
@@ -252,11 +261,12 @@
   .terms-open { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
 
   /* Booking bar: dates, price and Register now along the foot of every screen after the opening */
-  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; height: var(--dock); display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: var(--gap); padding: 0 var(--pad); background: var(--ink); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35); transform: translateY(110%); transition: transform 0.45s ease; }
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; height: var(--dock); display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: var(--gap); padding: 0 var(--pad); background: var(--deep); color: var(--ink); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35); transform: translateY(110%); transition: transform 0.45s ease; }
   html.scrolled:not(.closing) .dock { transform: none; }
   .dock .what { font: 400 clamp(18px, 1.6vw, 28px)/1 var(--show); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dock .from { font-size: clamp(15px, 1.15vw, 19px); white-space: nowrap; }
-  .dock .from b { font-size: 1.25em; color: var(--sand); }
+  .dock .from b { font-size: 1.25em; color: var(--ink); }
+  .dock #chat-btn, .dock .btn.light { color: var(--ink); }
   .dock .btn { min-height: 44px; padding: 0 26px; font-size: 17px; }
   #chat-btn { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--white); cursor: pointer; font: 700 16px/1 var(--serif); white-space: nowrap; }
   #chat-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
@@ -304,10 +314,10 @@
   @media (max-width: 900px) {
     :root { --bar: 64px; --dock: 60px; }
     #menu { grid-template-columns: 1fr; }
-    #place .cols, .rooms, .sched, .know, .qa { grid-template-columns: 1fr; }
-    .qa { grid-column: auto; }
+    #place .cols, .rooms, .sched, .qa, .qa .ticks { grid-template-columns: 1fr; }
+    .qa { width: auto; }
     .topnav { display: none; }
-    h2, #prices h2, #questions h2, .there h2 { font-size: clamp(40px, 12vw, 84px); white-space: normal; }
+    h2, #prices h2, #questions h2, #getting-there h2 { font-size: clamp(40px, 12vw, 84px); white-space: normal; }
     #place h2 { white-space: normal; }
     .wall { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
     .wall-more { width: calc((100% - 24px) / 3); height: calc((100% - var(--dock) - 30px) / 4); }
@@ -320,9 +330,6 @@
     #days .rail { grid-template-columns: 1fr; }
     #days .intro, .day-tabs, .days-on .day { grid-column: 1; }
     #days .intro { grid-row: 1; } .day-tabs { grid-row: 2; } .days-on .day { grid-row: 3; }
-    #area-map { height: auto; }
-    .map-box { position: relative; inset: auto; height: 100vh; height: 100svh; }
-    #fly { position: static; margin: var(--pad) var(--pad) calc(var(--dock) + var(--pad)); }
     .dock .from { font-size: 13px; line-height: 1.2; } .dock .unit { display: block; }
     .dock { padding: 0 14px; } .dock .from { min-width: 0; white-space: normal; } .dock .from b { font-size: 1.1em; }
     .dock .btn { padding: 0 14px; font-size: 15px; }
@@ -341,7 +348,6 @@
     #leader > h2 { position: relative; top: auto; padding: var(--bar) 0 16px; grid-column: 1; }
     .ribbon img { height: 48vw; }
     #fly { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fly .field, #fly input { min-width: 0; } #fly h3, #fly .field:first-of-type, #fly .btn { grid-column: 1 / -1; }
-    .there { width: auto; right: var(--pad); }
     .dock { grid-template-columns: 1fr auto auto; gap: 12px; } .dock .what { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .ribbon .run, .hint { animation: none; } }
@@ -359,7 +365,7 @@
   <a href="#leader">Facilitators</a>
   <a href="#prices">Rooms and prices</a>
   <a href="#questions">Good to know</a>
-  <a href="#area-map">Getting there</a>
+  <a href="#getting-there">Getting there</a>
   <a href="#register">Register</a>
 </nav>
 <nav class="topnav" aria-label="Screens">
@@ -369,16 +375,16 @@
   <a href="#leader">Facilitators</a>
   <a href="#prices">Rooms and prices</a>
   <a href="#questions">Good to know</a>
-  <a href="#area-map">Getting there</a>
+  <a href="#getting-there">Getting there</a>
 </nav>
 
 <main>
 
   <section id="top">
     <div class="trio">
-      <video src="images/IMG_7947.mp4" autoplay muted loop playsinline></video>
-      <video src="images/IMG_8053.mp4" autoplay muted loop playsinline></video>
-      <video src="images/IMG_8065.mp4" autoplay muted loop playsinline></video>
+      <video src="images/WebsiteTops_01.mp4" autoplay muted loop playsinline></video>
+      <video src="images/WebsiteTops_02.mp4" autoplay muted loop playsinline></video>
+      <video src="images/WebsiteTops_03.mp4" autoplay muted loop playsinline></video>
     </div>
     <div class="veil"></div>
     <div class="dim"></div>
@@ -499,7 +505,7 @@
         </div>
       </article>
       <div class="inc shadow" id="included">
-        <details><summary>What is included</summary>
+        <h3 class="inc-h">What is included</h3>
         <p>The retreat price includes:</p>
         <ul class="ticks">
         <li>4 nights of accommodation at Wirikuta</li>
@@ -509,7 +515,6 @@
         <li>Applicable taxes and mandatory fees</li>
         </ul>
         <p>The final itinerary will be provided before departure. Scheduled activities, instructors, meal times and the order of programming may change where reasonably necessary.</p>
-        </details>
         <ul class="sched">
       <li><b>Deposit</b>Upon Registration</li>
       <li><b>Additional Payments</b>February 1st, 2027.</li>
@@ -527,16 +532,17 @@
     <h2 class="shadow">Good to know</h2>
     <div class="know shadow">
       <div class="qa">
+        <div class="qcol">
         <details><summary>Who is this retreat for?</summary><p>All levels welcome. Come as you are. Every class offers variations, so a first-timer and a long-time practitioner share the same room with ease.</p></details>
         <details><summary>Can I come on my own?</summary><p>Yes. Book the Private Single Room and join a small group that eats, practises and watches the sunset together. Sharing a room? Register together with your roommate.</p></details>
         <details><summary>What is the food like?</summary><p>Breakfast and dinner every day, with an optional boxed lunch at noon. Share your dietary needs when you register.</p></details>
         <details><summary>How do I get there?</summary><p>Fly into Puerto Vallarta International Airport (PVR). Optional group transportation runs between the airport and Wirikuta. Aim to arrive on Wednesday, February 24, in time for the 5:00 pm orientation.</p></details>
         <details><summary>What do I arrange myself?</summary><p>Your flights, your passport and travel medical insurance. Every Guest must obtain and maintain travel medical insurance for the full duration of their trip.</p></details>
+        </div>
+        <div class="qcol">
         <details><summary>What if my plans change?</summary><p>Your deposit is non-refundable. If you cancel more than 15 days before the retreat start date, amounts paid beyond the deposit will be refunded. If you cancel 15 days or fewer before the retreat start date, all amounts paid are non-refundable. You may request to transfer your registration to another eligible adult.</p></details>
         <details><summary>Who handles my booking?</summary><p>LM Movement Travel Ltd is affiliated with Nexion Travel Group-Canada, 380 Wellington St., Tower B, 6th Floor, London, ON, N6A 5B5, Phone (519) 660-6966, TICO #1549342.</p></details>
         <details><summary>Is there a minimum age?</summary><p>All Guests must be at least 18 years old on the retreat start date.</p></details>
-      </div>
-      <div class="notinc">
         <details><summary>What is not included</summary>
         <p>The retreat price does not include:</p>
         <ul class="ticks">
@@ -555,16 +561,20 @@
         <li>Any other item not expressly listed as included</li>
         </ul>
         </details>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="area-map">
-    <span id="flights"></span>
     <div class="map-box"></div>
-    <div class="there">
-      <h2>Getting there</h2>
-    </div>
+  </section>
+
+  <section id="getting-there">
+    <img class="fill" src="images/maps-hotel-08.webp" alt="">
+    <div class="veil"></div>
+    <span id="flights"></span>
+    <h2 class="shadow">Getting there</h2>
     <form id="fly" action="https://www.google.com/travel/flights" method="get" target="_blank" rel="noopener">
       <p class="shuttle">We will be providing a limited number of shuttles from the airport, please send us your flight details and if you prefer the shuttle to bus or taxi.</p>
       <h3>Find flights</h3>
@@ -954,8 +964,9 @@
   const DEM = { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 15 };
   const areaBox = document.querySelector("#area-map .map-box");
   const mapPad = () => {
-    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) || 88;
-    return { top: bar + 40, bottom: 56, left: 40, right: 40 };
+    const cs = getComputedStyle(document.documentElement);
+    const bar = parseFloat(cs.getPropertyValue("--bar")) || 88, dock = parseFloat(cs.getPropertyValue("--dock")) || 60;
+    return { top: bar + 24, bottom: dock + 24, left: 40, right: 40 };
   };
   const areaMap = window.maplibregl && areaBox ? new maplibregl.Map({
     container: areaBox,
@@ -1124,7 +1135,29 @@
     if (document.fonts) document.fonts.ready.then(even);
   })();
   // A fold that opens or closes changes the page's height: the scroll build measures again.
-  $$("main details").forEach((d) => d.addEventListener("toggle", () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }));
+  // Good to know: one line open at a time. A line slides open and shut; the page itself never moves.
+  {
+    const qs = $$("#questions .qa details"), run = new WeakMap();
+    const shutH = (d) => { const cs = getComputedStyle(d); return $("summary", d).offsetHeight + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth); };
+    const slide = (d, open) => {
+      const from = d.getBoundingClientRect().height;
+      if (run.get(d)) run.get(d).cancel();
+      if (open) d.open = true;
+      d.classList.toggle("on", open);
+      const to = open ? d.offsetHeight : shutH(d);
+      d.style.overflow = "hidden";
+      const a = d.animate({ height: [from + "px", to + "px"] }, { duration: 380, easing: "ease" });
+      run.set(d, a);
+      a.onfinish = () => { if (!open) d.open = false; d.style.overflow = ""; run.delete(d); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+    };
+    qs.forEach((d) => $("summary", d).addEventListener("click", (e) => {
+      e.preventDefault();
+      const open = !d.classList.contains("on");
+      if (open) qs.forEach((o) => { if (o !== d && o.classList.contains("on")) slide(o, false); });
+      slide(d, open);
+    }));
+  }
+  $$("main details").filter((d) => !d.closest(".qa")).forEach((d) => d.addEventListener("toggle", () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); }));
   // Bios and terms: the box opens over the page, which holds still until it closes.
   (function () {
     const wire = (pop, openers, fill) => {
@@ -1219,14 +1252,15 @@
       }
       // 7 and 8. Prices and answers rise in; their photos drift slowly behind.
       rise(["#prices h2", ...$$("#prices .rooms > *"), ...$$("#prices .sched li")], "#prices");
-      rise(["#questions h2", ...$$("#questions .qa details"), "#questions .notinc"], "#questions");
-      ["#prices", "#questions", "#register"].forEach((id) => gsap.fromTo(id + " > .fill", { yPercent: -8, scale: 1.2 }, { yPercent: 8, scale: 1.2, ease: "none", scrollTrigger: { trigger: id, start: "top bottom", end: "bottom top", scrub: true } }));
+      rise(["#questions h2", ...$$("#questions .qa details")], "#questions");
+      ["#prices", "#questions", "#getting-there", "#register"].forEach((id) => gsap.fromTo(id + " > .fill", { yPercent: -8, scale: 1.2 }, { yPercent: 8, scale: 1.2, ease: "none", scrollTrigger: { trigger: id, start: "top bottom", end: "bottom top", scrub: true } }));
       // 9. The map: flat, then tilting into 3D and in over Lo de Marcos.
       if (areaMap) {
         const cam = { t: 0 };
         const tl = pinned("#area-map", () => "+=" + window.innerHeight * 3);
         tl.fromTo(cam, { t: 0 }, { t: 1, duration: 0.7, onUpdate: () => mapAt(cam.t) }, 0.1).to({}, { duration: 0 }, 1);
       }
+      rise(["#getting-there h2", "#fly"], "#getting-there");
       // 10. The close.
       rise($$("#register > *:not(.fill):not(.veil)"), "#register");
       window.addEventListener("load", () => ScrollTrigger.refresh());
